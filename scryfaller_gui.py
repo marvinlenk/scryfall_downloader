@@ -107,7 +107,7 @@ def drawcards(frame, dir, cardnum, df, scale, imagelist_o, imagelist, imagetklis
             imgw = int(imgw * scale)
             imgh = int(imgh * scale)
 
-            imagelist.append(imagelist_o[i].resize((imgw, imgh), Image.ANTIALIAS))
+            imagelist.append(imagelist_o[i].resize((imgw, imgh), Image.Resampling.LANCZOS))
 
             imagetklist.append(ImageTk.PhotoImage(imagelist[i]))
 
@@ -124,7 +124,7 @@ def redrawcards(scale, imagelist_o, imagelist, imagetklist, imagelabellist):
         imgw = int(imgw * scale)
         imgh = int(imgh * scale)
 
-        imagelist[i] = imagelist_o[i].resize((imgw, imgh), Image.ANTIALIAS)
+        imagelist[i] = imagelist_o[i].resize((imgw, imgh), Image.Resampling.LANCZOS)
 
         imagetklist[i] = (ImageTk.PhotoImage(imagelist[i]))
 
