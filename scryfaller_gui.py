@@ -14,6 +14,7 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 """
+from version import __version__
 from scryfaller import *
 from scryconfig import *
 import tkinter as tk
@@ -22,8 +23,6 @@ from tkinter import filedialog, ttk, messagebox
 import pyperclip
 import tempfile
 import os, platform
-
-__version__ = "1.004"
 
 ctrlkey = 'Command' if platform.system() == 'Darwin' else 'Control'
 
