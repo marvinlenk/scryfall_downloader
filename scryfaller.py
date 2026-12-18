@@ -14,12 +14,18 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>.
 """
+from version import __version__
 import requests as req
 import urllib.parse
 import shutil
 import tempfile
 import threading
 import os
+
+http_header = {
+    "User-Agent": "Scryfaller/"+__version__,
+    "Accept": "application/json;q=0.9,*/*;q=0.8",
+}
 
 class picLoadThread(threading.Thread):
     """Thread for downloading a picture."""
@@ -91,7 +97,7 @@ def searchapi(card_name, scryconf, strict=None):
 
 def getjson(url):
     """Files 'url' request to the server and returns json (in dict form)."""
-    r = req.get(url)
+    r = req.get(url, headers=http_header)
     if r.status_code != 200:
         print("Error code " + str(r.status_code))
         return None
@@ -128,7 +134,7 @@ def cardreq(card_name, scryconf, strict=None):
 
 def loadpic(url, path):
     """Download picture form url to path"""
-    rpic = req.get(url, stream=True)
+    rpic = req.get(url, headers=http_header, stream=True)
     if rpic.status_code != 200:
         print("Error code " + str(rpic.status_code))
         del rpic
